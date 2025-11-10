@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jardín Infantil “Mi Pequeño Mundo”</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Quicksand:wght@300&display=swap" rel="stylesheet">
+  <style>
+    /* ==== Reset básico ==== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; line-height: 1.6; background: #fdfdfd; color: #333; }
+
+    /* ==== Cabecera ==== */
+    header { 
+      background: #ffbc00; 
+      color: #fff; 
+      position: sticky; 
+      top: 0; 
+      z-index: 1000; 
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+    }
+    .container { width: 90%; max-width: 1200px; margin: auto; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; }
+    nav .logo { display: flex; align-items: center; }
+    nav .logo svg { height: 50px; }
+    nav ul { list-style: none; display: flex; gap: 1.5rem; }
+    nav ul li a { color: white; text-decoration: none; font-weight: bold; transition: color .3s; }
+    nav ul li a:hover { color: #ffdd57; }
+    .menu-toggle { display: none; cursor: pointer; font-size: 1.5rem; }
+    @media (max-width: 768px) {
+      nav ul { display: none; flex-direction: column; background: #ffbc00; width: 100%; }
+      nav ul.show { display: flex; }
+      .menu-toggle { display: block; color: white; }
+    }
+
+    /* ==== Slider de flyers ==== */
+    .slider { 
+      position: relative; 
+      overflow: hidden; 
+      margin: 2rem 0; 
+      height: 300px; 
+      border-radius: 8px;
+    }
+    .slides { display: flex; transition: transform .5s ease-in-out; height: 100%; }
+    .slide {
+      flex: 0 0 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: white;
+      height: 100%;
+    }
+    .slide:nth-child(1) { background: #f08a5d; }
+    .slide:nth-child(2) { background: #6a4c93; }
+    .slide:nth-child(3) { background: #1f4068; }
+    .slider-buttons {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+    }
+    .slider-buttons button {
+      background: rgba(0,0,0,0.5);
+      border: none;
+      color: white;
+      padding: .5rem 1rem;
+      cursor: pointer;
+      font-size: 1.2rem;
+      border-radius: 4px;
+    }
+
+    /* ==== Secciones ==== */
+    section { background: white; padding: 2rem 0; margin-bottom: 1rem; }
+    section h2 { text-align: center; margin-bottom: 1rem; color: #ffbc00; font-size: 2rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .card {
+      background: #fafafa;
+      border: 1px solid #ddd;
+      padding: 1rem;
+      border-radius: 8px;
+      transition: transform .3s ease;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); }
+
+    /* ==== Galería de imágenes ==== */
+    .gallery {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .gallery img {
+      width: 30%;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      transition: transform .3s ease;
+    }
+    .gallery img:hover { transform: scale(1.05); }
+
+    /* ==== Testimonios ==== */
+    .testimonials {
+      background: #f8f9fa;
+      padding: 2rem;
+      margin-top: 2rem;
+      border-radius: 8px;
+    }
+    .testimonials p { font-size: 1.2rem; color: #555; }
+    .testimonials h3 { font-size: 1.5rem; color: #ffbc00; text-align: center; margin-bottom: 1rem; }
+
+    /* ==== Pie de página ==== */
+    footer {
+      text-align: center;
+      padding: 1rem 0;
+      background: #222;
+      color: #aaa;
+      font-size: 0.875rem;
+    }
+
+    /* ==== Estilos adicionales ==== */
+    .container p, .container ul { font-size: 1rem; line-height: 1.6; }
+    .container li { margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+
+  <!-- CABECERA -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">
+          <!-- Logo inline SVG -->
+          <svg viewBox="0 0 200 50" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="50" fill="#fff"/>
+            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#ffbc00" font-size="20">Mi Jardín</text>
+          </svg>
+        </div>
+        <div class="menu-toggle" id="menu-toggle">☰</div>
+        <ul id="nav-menu">
+          <li><a href="#quienes-somos">Quiénes Somos</a></li>
+          <li><a href="#matriculas">Matrículas</a></li>
+          <li><a href="#programas">Programas</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#testimonios">Testimonios</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- SLIDER DE FLYERS -->
+  <div class="slider container">
+    <div class="slides" id="slides">
+      <div class="slide">Flyer 1</div>
+      <div class="slide">Flyer 2</div>
+      <div class="slide">Flyer 3</div>
+    </div>
+    <div class="slider-buttons">
+      <button id="prev">‹</button>
+      <button id="next">›</button>
+    </div>
+  </div>
+
+  <!-- SECCIÓN: QUIÉNES SOMOS -->
+  <section id="quienes-somos">
+    <h2>Quiénes Somos</h2>
+    <div class="container">
+      <p>El Jardín Infantil “Mi Pequeño Mundo” está dedicado a la formación integral de niños y niñas, brindando un entorno seguro y estimulante donde aprenden jugando.</p>
+    </div>
+  </section>
+
+  <!-- SECCIÓN: MATRÍCULAS -->
+  <section id="matriculas">
+    <h2>Matrículas</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Inscripción</h3>
+        <p>Abierta todo el año. Variedad de horarios: mañanas y tardes.</p>
+      </div>
+      <div class="card">
+        <h3>Requisitos</h3>
+        <ul>
+          <li>Fotocopia de DNI</li>
+          <li>Certificado de salud</li>
+          <li>2 fotos tamaño carnet</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Costos</h3>
+        <p>Matricula: S/ 200<br>Mensualidad: S/ 180</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN: GALERÍA -->
+  <section id="galeria">
+    <h2>Galería de Imágenes</h2>
+    <div class="gallery">
+      <img src="image1.jpg" alt="Imagen 1">
+      <img src="image2.jpg" alt="Imagen 2">
+      <img src="image3.jpg" alt="Imagen 3">
+    </div>
+  </section>
+
+  <!-- SECCIÓN: TESTIMONIOS -->
+  <section id="testimonios">
+    <div class="testimonials">
+      <h3>Lo que dicen los padres</h3>
+      <p>"Mi hijo ha aprendido mucho en este jardín. La educación es excelente y el ambiente es muy cálido."</p>
+      <p>"Estamos muy contentos con el progreso de nuestra hija, y la atención de los profesores es excepcional."</p>
+    </div>
+  </section>
+
+  <!-- SECCIÓN: CONTACTO -->
+  <section id="contacto">
+    <h2>Contáctanos</h2>
+    <div class="container">
+      <p>Email: info@jardinpequenomundo.edu.pe<br>Teléfono: (01) 234-5678</p>
+      <p>Dirección: Av. Ejemplo 123, Lima – Perú</p>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    &copy; 2025 Jardín Infantil “Mi Pequeño Mundo” – Todos los derechos reservados
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Toggle menú móvil
+    document.getElementById('menu-toggle').addEventListener('click', function() {
+      document.getElementById('nav-menu').classList.toggle('show');
+    });
+
+    // Slider básico
+    const slides = document.getElementById('slides');
+    const totalSlides = slides.children.length;
+    let index = 0;
+    document.getElementById('prev').addEventListener('click', () => {
+      index = index > 0 ? index - 1 : totalSlides - 1;
+      slides.style.transform = `translateX(-${index * 100}%)`;
+    });
+    document.getElementById('next').addEventListener('click', () => {
+      index = index < totalSlides - 1 ? index + 1 : 0;
+      slides.style.transform = `translateX(-${index * 100}%)`;
+    });
+    // Slide automático cada 5 segundos
+    setInterval(() => document.getElementById('next').click(), 5000);
+  </script>
+
+</body>
+</html>
