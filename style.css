@@ -1,0 +1,39 @@
+
+/* ==== Reset básico ==== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; line-height: 1.6; background: #fdfdfd; color: #333; }
+/* ==== Cabecera ==== */
+header { background: #ffbc00; color: #fff; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); }
+.container { width: 90%; max-width: 1200px; margin: auto; }
+nav { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; }
+nav .logo { display: flex; align-items: center; }
+nav .logo svg { height: 50px; }
+nav ul { list-style: none; display: flex; gap: 1.5rem; }
+nav ul li a { color: white; text-decoration: none; font-weight: bold; transition: color .3s; }
+nav ul li a:hover { color: #ffdd57; }
+.menu-toggle { display: none; cursor: pointer; font-size: 1.5rem; }
+/* ==== Slider de flyers ==== */
+.slider { position: relative; overflow: hidden; margin: 2rem 0; height: 300px; border-radius: 8px; }
+.slides { display: flex; transition: transform .5s ease-in-out; height: 100%; }
+.slide { flex: 0 0 100%; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white; height: 100%; }
+.slide:nth-child(1) { background: #f08a5d; }
+.slide:nth-child(2) { background: #6a4c93; }
+.slide:nth-child(3) { background: #1f4068; }
+.slider-buttons { position: absolute; top: 50%; width: 100%; display: flex; justify-content: space-between; transform: translateY(-50%); }
+.slider-buttons button { background: rgba(0,0,0,0.5); border: none; color: white; padding: .5rem 1rem; cursor: pointer; font-size: 1.2rem; border-radius: 4px; }
+/* ==== Secciones ==== */
+section { background: white; padding: 2rem 0; margin-bottom: 1rem; }
+section h2 { text-align: center; margin-bottom: 1rem; color: #ffbc00; font-size: 2rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; width: 90%; max-width: 1200px; margin: auto; }
+.card { background: #fafafa; border: 1px solid #ddd; padding: 1rem; border-radius: 8px; transition: transform .3s ease; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); }
+.card:hover { transform: translateY(-5px); box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); }
+/* ==== Galería de imágenes ==== */
+.gallery { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+.gallery img { width: 30%; border-radius: 8px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2); transition: transform .3s ease; }
+.gallery img:hover { transform: scale(1.05); }
+/* ==== Testimonios ==== */
+.testimonials { background: #f8f9fa; padding: 2rem; margin-top: 2rem; border-radius: 8px; }
+.testimonials p { font-size: 1.2rem; color: #555; }
+.testimonials h3 { font-size: 1.5rem; color: #ffbc00; text-align: center; margin-bottom: 1rem; }
+/* ==== Pie de página ==== */
+footer { text-align: center; padding: 1rem 0; background: #222; color: #aaa; font-size: 0.875rem; }
